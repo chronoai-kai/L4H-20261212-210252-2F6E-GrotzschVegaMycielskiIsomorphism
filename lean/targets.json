@@ -9,5 +9,35 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-210252-2F6E-GrotzschVegaMycielskiIsomorphism",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "The displayed map taking the Mycielski apex, pentagon and shadow vertices to their named Vega vertices is an isomorphism onto the double-deletion index-two Vega graph.",
+          "title": "The Mycielski labeling of the eleven-vertex Vega graph",
+          "value": "The map transfers the pentagon rotations used to choose the red border in Lemma Five dot Three."
+        },
+        "zh": {
+          "statement": "原文给出的映射把 Mycielski 构造的中心、五边形和影子顶点映到指定 Vega 顶点，并给出与双删点二阶 Vega 图的同构。",
+          "title": "十一顶点 Vega 图的 Mycielski 标号",
+          "value": "使十一顶点 Vega 图的 Mycielski 标号成为可独立核验的 Lean 命题。"
+        }
+      },
+      "source": {
+        "authors": [
+          "César Bispo",
+          "Walner Mendonça",
+          "Guilherme Oliveira Mota"
+        ],
+        "locator": "Section 5.3, pages 10 and 11, labeled Grötzsch incidence identification",
+        "path": "README.md",
+        "prior_credit": "César Bispo Walner Mendonça Guilherme Oliveira Mota give the stated result or question.",
+        "revision": "47f07e0ce430ff6008dfdb860f05febf237051fe",
+        "sha256": "2e21b15862b36c1ee513ca1ebb07669a30c17d6143eaccfb87554b702b754aaa"
+      },
+      "state": "preparing",
+      "target_digest": "00379d8e7f78d20a0134a049c9062b84e341e79e7f92ebe0e1d1012d3b53dafc"
+    }
+  }
 }
