@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The modulo-five adjacency includes the wraparound edges and the shadows have no edges among themselves. The apex connects to the five shadows.",
+      "clause": "source-claim",
+      "conclusion": "The printed map is injective, hits all and only the retained labels, and preserves adjacency in both directions.",
+      "definitions": "The Mycielski vertices are five pentagon vertices, five shadows and one apex. A shadow is adjacent to the neighbors of its pentagon partner.",
+      "dependencies": "The exact labels and graph definition come from Sections two and five point three; the match was independently enumerated from the source incidence rules.",
+      "hypotheses": "Both Vega deletions are selected in the adjacency and allowed-label tests, making the codomain exactly the eleven-vertex subgraph.",
+      "nonvacuity": "The eleven listed images are distinct. The correspondence matches five cycle edges, ten cross edges and five apex-shadow edges.",
+      "quantifiers": "The forward direction considers all eleven vertices of the Mycielski graph. Surjectivity is quantified on the allowed Vega labels only.",
+      "scope_and_credit": "This is the specific labeled identification used to transport rotations in the Grötzsch proof. The sparse-half conclusion is a separate target.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "40cc06be07936b5e9120e54b1a65f134c596d0c1e637832b1a82104efc7434bc",
+  "repository": "lean4human/L4H-20261212-210252-2F6E-GrotzschVegaMycielskiIsomorphism",
+  "reviewer_operation": "site-review-PPAks64QPPsv7MEUtOY2wS-7YmS8QG5N8v0PEL0UYMk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Read the frozen edition at this location and matched each quantified condition and conclusion to the exact manuscript and Lean. The recomputed byte digests match, and the clause occurs in both the quotation and its manuscript. The printed map is injective, hits all and only the retained labels, and preserves adjacency in both directions. This is the specific labeled identification used to transport rotations in the Grötzsch proof. The sparse-half conclusion is a separate target.",
+  "source_digest": "2e21b15862b36c1ee513ca1ebb07669a30c17d6143eaccfb87554b702b754aaa",
+  "target_id": "proposition"
+}
