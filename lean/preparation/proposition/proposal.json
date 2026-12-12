@@ -1,0 +1,77 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The correspondence with the Vega labelling",
+      "id": "source-claim",
+      "lean_fragment": "Function.Injective MycielskiToVega ∧\n  (∀ u, VegaAllowed true true (MycielskiToVega u)) ∧\n  (∀ v, VegaAllowed true true v → ∃ u, MycielskiToVega u = v) ∧\n  ∀ u v, MycielskiPentagonAdj u v ↔ VegaAdj true true (MycielskiToVega u) (MycielskiToVega v)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-47f07e0ce430ff6008dfdb860f05febf237051fe",
+  "reading": {
+    "en": {
+      "contribution": "The map transfers the pentagon rotations used to choose the red border in Lemma Five dot Three.",
+      "credit": "César Bispo, Walner Mendonça and Guilherme Oliveira Mota, Sparse halves above one third, December 2026 preprint.",
+      "motivation": "The map transfers the pentagon rotations used to choose the red border in Lemma Five dot Three.",
+      "statement": "The displayed map taking the Mycielski apex, pentagon and shadow vertices to their named Vega vertices is an isomorphism onto the double-deletion index-two Vega graph.",
+      "title": "The Mycielski labeling of the eleven-vertex Vega graph"
+    },
+    "zh": {
+      "contribution": "形式化十一顶点 Vega 图的 Mycielski 标号的完整陈述。",
+      "credit": "来源为所列固定版本。",
+      "motivation": "核验十一顶点 Vega 图的 Mycielski 标号。",
+      "statement": "原文给出的映射把 Mycielski 构造的中心、五边形和影子顶点映到指定 Vega 顶点，并给出与双删点二阶 Vega 图的同构。",
+      "title": "十一顶点 Vega 图的 Mycielski 标号"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-210252-2F6E-GrotzschVegaMycielskiIsomorphism",
+  "review_scope": {
+    "boundary_cases": "The half size uses integer division, including odd orders and the smallest allowed base index.",
+    "correspondence": {
+      "conclusion": "The displayed map taking the Mycielski apex, pentagon and shadow vertices to their named Vega vertices is an isomorphism onto the double-deletion index-two Vega graph.",
+      "correspondence": "The Lean graph uses a finite vertex type and counts distinct edges in the induced graph. Base vertices and their deleted cases are represented directly.",
+      "definitions": "A sparse half has half of all vertices rounded down and at most one fiftieth of the square of the graph order in induced edges. Graphs are finite, simple and undirected. A Vega graph has index at least two and may omit the indicated apex, the first red border vertex, both, or neither. In a blow-up every retained part is nonempty.",
+      "hypotheses": "The displayed assumptions are quantified before the claimed bound, incidence invariant or existence statement.",
+      "reviewer": "site-review-PPAks64QPPsv7MEUtOY2wS-7YmS8QG5N8v0PEL0UYMk",
+      "scope": "The map transfers the pentagon rotations used to choose the red border in Lemma Five dot Three.",
+      "source_statement": "Read the quoted clause in Section 5.3, pages 10 and 11, labeled Grötzsch incidence identification of the fixed edition."
+    },
+    "dependencies": "Mathlib finite simple graphs, finsets, finite cardinality, and rational arithmetic.",
+    "domains": "A sparse half has half of all vertices rounded down and at most one fiftieth of the square of the graph order in induced edges. Graphs are finite, simple and undirected. A Vega graph has index at least two and may omit the indicated apex, the first red border vertex, both, or neither. In a blow-up every retained part is nonempty.",
+    "nonvacuity": "The retained vertex type has eleven vertices, corresponding to one apex, five pentagon vertices and five shadows.",
+    "preparer": "site-publication-47f07e0ce430ff6008dfdb860f05febf237051fe",
+    "reviewer": "site-review-PPAks64QPPsv7MEUtOY2wS-7YmS8QG5N8v0PEL0UYMk",
+    "source_sha256": "2e21b15862b36c1ee513ca1ebb07669a30c17d6143eaccfb87554b702b754aaa",
+    "target_digest": "00379d8e7f78d20a0134a049c9062b84e341e79e7f92ebe0e1d1012d3b53dafc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "César Bispo",
+      "Walner Mendonça",
+      "Guilherme Oliveira Mota"
+    ],
+    "locator": "Section 5.3, pages 10 and 11, labeled Grötzsch incidence identification",
+    "path": "README.md",
+    "prior_credit": "César Bispo Walner Mendonça Guilherme Oliveira Mota give the stated result or question.",
+    "revision": "47f07e0ce430ff6008dfdb860f05febf237051fe",
+    "sha256": "2e21b15862b36c1ee513ca1ebb07669a30c17d6143eaccfb87554b702b754aaa"
+  },
+  "source_digest": "2e21b15862b36c1ee513ca1ebb07669a30c17d6143eaccfb87554b702b754aaa",
+  "sources": {
+    "README.md": {
+      "sha256": "2e21b15862b36c1ee513ca1ebb07669a30c17d6143eaccfb87554b702b754aaa"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ninductive VegaColor where\n  | red | blue | green\n  deriving DecidableEq\n\ninductive VegaVertex (i : ℕ) where\n  | red : Fin i → VegaVertex i\n  | blue : Fin i → VegaVertex i\n  | green : Fin (i - 1) → VegaVertex i\n  | cycleX : VegaColor → VegaVertex i\n  | cycleY : VegaColor → VegaVertex i\n  | apexX | apexY\n  deriving DecidableEq\n\ndef VegaForward {i : ℕ} : VegaVertex i → VegaVertex i → Prop\n  | .red j, .blue k => j.val ≤ k.val\n  | .blue k, .green l => k.val ≤ l.val\n  | .green l, .red j => l.val < j.val\n  | .red _, .cycleX c | .red _, .cycleY c => c = .red\n  | .blue _, .cycleX c | .blue _, .cycleY c => c = .blue\n  | .green _, .cycleX c | .green _, .cycleY c => c = .green\n  | .cycleX c, .cycleY d => c ≠ d\n  | .apexX, .cycleX _ | .apexY, .cycleY _ | .apexX, .apexY => True\n  | _, _ => False\n\ndef VegaAllowed {i : ℕ} (deleteY deleteRedZero : Bool) : VegaVertex i → Prop\n  | .apexY => deleteY = false\n  | .red j => deleteRedZero = false ∨ j.val ≠ 0\n  | _ => True\n\ndef VegaAdj {i : ℕ} (deleteY deleteRedZero : Bool) (u v : VegaVertex i) : Prop :=\n  VegaAllowed deleteY deleteRedZero u ∧ VegaAllowed deleteY deleteRedZero v ∧\n    (VegaForward u v ∨ VegaForward v u)\n\ninductive MycielskiPentagonVertex where\n  | apex\n  | cycle : Fin 5 → MycielskiPentagonVertex\n  | shadow : Fin 5 → MycielskiPentagonVertex\n  deriving DecidableEq\n\ndef PentagonAdj (u v : Fin 5) : Prop :=\n  (u.val + 1) % 5 = v.val ∨ (v.val + 1) % 5 = u.val\n\ndef MycielskiPentagonAdj : MycielskiPentagonVertex → MycielskiPentagonVertex → Prop\n  | .cycle u, .cycle v | .cycle u, .shadow v | .shadow u, .cycle v => PentagonAdj u v\n  | .apex, .shadow _ | .shadow _, .apex => True\n  | _, _ => False\n\ndef MycielskiToVega : MycielskiPentagonVertex → VegaVertex 2\n  | .apex => .cycleX .blue\n  | .cycle j => match j.val with\n    | 0 => .cycleX .red\n    | 1 => .cycleY .blue\n    | 2 => .cycleX .green\n    | 3 => .green 0\n    | _ => .red 1\n  | .shadow j => match j.val with\n    | 0 => .blue 1\n    | 1 => .apexX\n    | 2 => .blue 0\n    | 3 => .cycleY .red\n    | _ => .cycleY .green\n\ndef wishpool_target_prop : Prop :=\n  Function.Injective MycielskiToVega ∧\n  (∀ u, VegaAllowed true true (MycielskiToVega u)) ∧\n  (∀ v, VegaAllowed true true v → ∃ u, MycielskiToVega u = v) ∧\n  ∀ u v, MycielskiPentagonAdj u v ↔ VegaAdj true true (MycielskiToVega u) (MycielskiToVega v)\n",
+    "state": "preparing",
+    "target_digest": "00379d8e7f78d20a0134a049c9062b84e341e79e7f92ebe0e1d1012d3b53dafc"
+  },
+  "target_id": "proposition"
+}
